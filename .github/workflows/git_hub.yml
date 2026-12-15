@@ -1,0 +1,17 @@
+#This is sample CI Pipeline
+name: sample CI
+on: push
+permissions:
+  contents: read
+env:
+  APP_NAME: sample_app
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sample_ci_pipeline:
+    env:
+      APP_NAME: JOB_Level
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Checking $APP_NAME"
