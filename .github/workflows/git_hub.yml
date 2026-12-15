@@ -1,6 +1,15 @@
 #This is sample CI Pipeline
 name: sample CI
-on: push
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_target:
+        description: 'Choose a demo target'
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
 permissions:
   contents: read
 env:
@@ -15,3 +24,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Checking $APP_NAME"
+```[cite: 2]
