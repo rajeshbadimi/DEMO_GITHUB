@@ -25,4 +25,3 @@ jobs:
     steps:
       - run: echo "Checking $APP_NAME"
 
-
