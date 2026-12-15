@@ -1,6 +1,8 @@
-#this is sample CI Pipeline
+# This is sample CI Pipeline
 name: sample CI
+
 on:
+  push:
   workflow_dispatch:
     inputs:
       deployment_target:
@@ -10,18 +12,20 @@ on:
         options:
           - staging
           - production
+
 permissions:
   contents: read
+
 env:
   APP_NAME: sample_app
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   sample_ci_pipeline:
-#    env:
-#      APP_NAME: JOB_Level
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Checking $APP_NAME"
-
+      - name: Check application
+        run: echo "Checking $APP_NAME"
