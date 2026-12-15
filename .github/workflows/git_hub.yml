@@ -1,10 +1,10 @@
-#This is sample CI Pipeline
+#this is sample CI Pipeline
 name: sample CI
 on:
   workflow_dispatch:
     inputs:
       deployment_target:
-        description: 'Choose a demo target'
+        description: "Choose a demo target"
         required: true
         type: choice
         options:
@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   sample_ci_pipeline:
-    env:
-      APP_NAME: JOB_Level
+#    env:
+#      APP_NAME: JOB_Level
     runs-on: ubuntu-latest
     steps:
       - run: echo "Checking $APP_NAME"
