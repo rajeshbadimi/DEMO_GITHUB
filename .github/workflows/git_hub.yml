@@ -24,3 +24,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Checking $APP_NAME"
+
+
