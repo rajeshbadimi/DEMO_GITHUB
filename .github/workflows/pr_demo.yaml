@@ -1,11 +1,13 @@
 name: pr demo
 on:
-  pull request:
-    branches: [main, "feature/"]branch_protection_rule:
+  pull_request:
+    branches:
+      - main
+      - "feature/**"
 jobs:
   pr_demo_pipeline:
     runs-on: windows-latest
     steps:
       - name: checkout repo
-        uses: action/checkout@v5
+        uses: actions/checkout@v4
         
